@@ -1,0 +1,38 @@
+Enterprise Insider Threat Detection System - Architecture
+
+Frontend
+  Tkinter SOC Desktop Dashboard
+  - login page
+  - upload page
+  - KPI cards, charts, alert tables, and report actions
+          |
+          v
+Backend Application Service
+  app/backend/application.py
+  - authentication facade
+  - dataset analysis facade
+  - report generation facade
+          |
+          +--------------------+
+          |                    |
+          v                    v
+  Auth Layer            Detection Pipeline
+  - hashed password     - CSV/XLSX ingestion
+  - role concepts       - validation
+                       - Pandas preprocessing
+                       - behavioral analytics
+                       - Isolation Forest scoring
+                       - weighted risk scoring
+                              |
+                              v
+                       Alert Service
+                       - anomaly event generation
+                       - MySQL-ready persistence boundary
+                              |
+                              v
+                       Report Generator
+                       - PIL/OpenCV report image
+                       - graph snapshot
+
+Production data store:
+MySQL tables: users, activity_logs, anomaly_events, risk_scores, audit_reports.

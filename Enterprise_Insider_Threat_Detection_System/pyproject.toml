@@ -1,0 +1,8 @@
+[project]
+name = "enterprise-insider-threat-detection-system"
+version = "1.0.0"
+description = "Tkinter SOC desktop application for insider threat analytics."
+requires-python = ">=3.11"
+
+[project.scripts]
+insider-threat-console = "app.dashboard.tkinter_app:main"
